@@ -70,7 +70,6 @@ class ChatMessageCreate(CreateBaseModel):
     # metadata
     model: Optional[str] = Field(default=None)
     temperature: Optional[int] = Field(default=None)
-    top_k: Optional[int] = Field(default=None)
 
     # 成本核算
     cached_tokens: int = Field(default=0)
@@ -93,7 +92,6 @@ class BaseChatMessage(MyBaseModel[ChatMessageCreate, ChatMessageUpdate]):
     # metadata
     model: str = Field(...)
     temperature: int = Field(...)
-    top_k: int = Field(...)
 
     # 成本核算
     cached_tokens: int = Field(...)

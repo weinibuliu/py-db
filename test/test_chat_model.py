@@ -32,7 +32,6 @@ def _message_data() -> dict[str, object]:
         "content": "Hello",
         "model": "test-model",
         "temperature": 1,
-        "top_k": 40,
         "cached_tokens": 1,
         "uncached_tokens": 2,
         "output_tokens": 5,
@@ -113,7 +112,6 @@ def test_create_chat_message_preserves_all_fields() -> None:
     assert message.content == "Hello"
     assert message.model == "test-model"
     assert message.temperature == 1
-    assert message.top_k == 40
     assert message.cached_tokens == 1
     assert message.uncached_tokens == 2
     assert message.output_tokens == 5
@@ -131,7 +129,6 @@ def test_create_chat_message_preserves_all_fields() -> None:
         "content",
         "model",
         "temperature",
-        "top_k",
         "cached_tokens",
         "uncached_tokens",
         "output_tokens",
