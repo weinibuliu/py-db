@@ -23,8 +23,8 @@ class ChatSessionUpdate(UpdateBaseModel):
 
 class ChatSessionCreate(CreateBaseModel):
     session_id: str = Field(...)
-    status: ChatSessionStatus = Field(default=ChatSessionStatus.OK)
     uid: str = Field(..., max_length=255, nullable=False)
+    status: ChatSessionStatus = Field(default=ChatSessionStatus.OK)
 
     title: str = Field(..., max_length=255)
     message_count: int = Field(default=0)
@@ -38,8 +38,8 @@ class ChatSessionCreate(CreateBaseModel):
 
 class BaseChatSession(MyBaseModel[ChatSessionCreate, ChatSessionUpdate]):
     session_id: str = Field(...)
-    status: ChatSessionStatus = Field(...)
     uid: str = Field(max_length=255, nullable=False)
+    status: ChatSessionStatus = Field(...)
 
     title: str = Field(..., max_length=255)
     message_count: int = Field(default=0)
@@ -62,6 +62,7 @@ class ChatSession(BaseChatSession, table=True):
 class ChatMessageCreate(CreateBaseModel):
     # 使用自增主键进行排序
     session_id: str = Field(...)
+    uid: str = Field(max_length=255, nullable=False)
     status: ChatMessageStatus = Field(default=ChatMessageStatus.OK)
 
     role: str = Field(...)
