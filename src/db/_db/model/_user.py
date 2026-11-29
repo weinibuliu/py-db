@@ -15,6 +15,7 @@ class UserUpdate(UpdateBaseModel):
     role: Optional[Role] = Field(default=None)
     gender: Optional[Gender] = Field(default=None)
     college: Optional[str] = Field(default=None)
+    last_login_at: Optional[int] = Field(default=None)
     reason: Optional[str] = Field(default=None)
     grade: Optional[str] = Field(default=None)
     class_: Optional[str] = Field(default=None)
@@ -49,6 +50,7 @@ class BaseUser(MyBaseModel[UserCreate, UserUpdate]):
     college: str = Field(max_length=255, nullable=False)
 
     # nullable fields
+    last_login_at: Optional[int] = Field(default=None, nullable=True)
     reason: Optional[str] = Field(default=None, max_length=255, nullable=True)
 
     # only for students
